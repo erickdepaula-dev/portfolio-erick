@@ -1,6 +1,6 @@
 "use client";
 
-import { techStack } from "@/config/site";
+import { siteConfig, techStack } from "@/config/site";
 import { useApp } from "./app-provider";
 import { CountUp, Reveal, SectionHeading } from "./fx";
 
@@ -21,7 +21,23 @@ export function About() {
           ))}
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={120} className="space-y-4">
+          <figure className="relative overflow-hidden rounded-3xl border border-line bg-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/erick-de-paula.jpg"
+              alt={siteConfig.name}
+              width={720}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] w-full object-cover"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/70 to-transparent"
+            />
+          </figure>
           <dl className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">
             {a.facts.map((f) => (
               <div key={f.k} className="flex items-baseline justify-between gap-4 px-6 py-4">
