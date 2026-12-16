@@ -46,8 +46,7 @@ export function TerminalEgg() {
       desc: pt ? "meus projetos" : "my projects",
       run: () =>
         projects
-          .filter((p) => p.live)
-          .map((p) => ({ kind: "out" as const, text: `▸ ${p.name.padEnd(18)} ${p.live}` })),
+          .map((p) => ({ kind: "out" as const, text: `▸ ${p.name.padEnd(18)} ${p.live ?? p.repo ?? ""}` })),
     },
     contact: {
       desc: pt ? "como falar comigo" : "how to reach me",

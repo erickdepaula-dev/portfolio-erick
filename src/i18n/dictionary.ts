@@ -30,7 +30,7 @@ const en = {
       "Outside office hours I build my own products with TypeScript, Next.js and Supabase — always with documentation before code, clean architecture, and data security (multi-tenancy and RLS) from the very first commit. Lately I've been exploring how to bring AI into real product flows.",
     ],
     stats: [
-      { value: 3, suffix: "", label: "products live" },
+      { value: 5, suffix: "", label: "products built" },
       { value: 9, suffix: "+", label: "technologies in daily use" },
       { value: 100, suffix: "%", label: "documentation-first" },
     ],
@@ -55,14 +55,15 @@ const en = {
   work: {
     kicker: "Selected work",
     title: "Products I built",
-    titleAccent: "and use every day.",
+    titleAccent: "and real people use.",
     live: "Live site",
     code: "Code",
     status: {
       production: "In production",
       live: "Live",
       daily: "Daily use",
-      soon: "Coming soon",
+      weekly: "Used every week",
+      custom: "Custom-built",
     },
     projects: {
       finance: {
@@ -77,9 +78,13 @@ const en = {
         tagline: "From a Trello clone to my command center.",
         desc: "Started as a Kanban study and became the tool that organizes my projects and routines every day. Built it, used it, kept improving it.",
       },
-      client: {
-        tagline: "A client project is on the way.",
-        desc: "I'm currently building a product for a client. It will show up here as soon as it ships.",
+      church: {
+        tagline: "From first visit to cell group member.",
+        desc: "Management system for a church: deacons register visitors, the app finds the nearest cell group by address and notifies the leader on WhatsApp, leaders track attendance and the pastor gets a dashboard with members, absences and finances. Combinable roles, audit log and LGPD consent.",
+      },
+      pelada: {
+        tagline: "Sign-ups and team draw for the weekly church football.",
+        desc: "Players sign up through a link, pay via Pix and, at the set time, the app draws up to 4 teams and the first match on its own. Waitlist with automatic replacement, \"winner stays\" queue, win tracking and an admin panel for payments and attendance.",
       },
     },
   },
@@ -151,7 +156,7 @@ const pt: Dict = {
       "Fora do expediente, construo produtos próprios com TypeScript, Next.js e Supabase — sempre com documentação antes do código, arquitetura limpa e segurança de dados (multi-tenancy e RLS) desde o primeiro commit. Ultimamente venho explorando como levar IA para fluxos reais de produto.",
     ],
     stats: [
-      { value: 3, suffix: "", label: "produtos no ar" },
+      { value: 5, suffix: "", label: "produtos construídos" },
       { value: 9, suffix: "+", label: "tecnologias no dia a dia" },
       { value: 100, suffix: "%", label: "documentation-first" },
     ],
@@ -188,14 +193,15 @@ const pt: Dict = {
   work: {
     kicker: "Projetos",
     title: "Produtos que construí",
-    titleAccent: "e uso todos os dias.",
+    titleAccent: "e que estão em uso.",
     live: "Ver online",
     code: "Código",
     status: {
       production: "Em produção",
       live: "No ar",
       daily: "Uso diário",
-      soon: "Em breve",
+      weekly: "Uso semanal",
+      custom: "Sob medida",
     },
     projects: {
       finance: {
@@ -210,9 +216,13 @@ const pt: Dict = {
         tagline: "Do clone do Trello ao meu centro de comando.",
         desc: "Começou como um estudo de Kanban e virou a ferramenta que organiza meus projetos e rotinas todos os dias. Construí, usei e fui melhorando.",
       },
-      client: {
-        tagline: "Um projeto de cliente está a caminho.",
-        desc: "Estou desenvolvendo um produto para um cliente. Ele aparece aqui assim que for entregue.",
+      church: {
+        tagline: "Do primeiro visitante ao membro de célula.",
+        desc: "Sistema de gestão para igreja: diáconos cadastram visitantes, o app encontra a célula mais próxima pelo endereço e avisa o líder no WhatsApp, líderes marcam presença e o pastor tem um painel com membros, faltas e financeiro. Papéis combináveis, auditoria e consentimento LGPD.",
+      },
+      pelada: {
+        tagline: "Inscrição e sorteio dos times da pelada semanal da igreja.",
+        desc: "Os jogadores se inscrevem pelo link, pagam no Pix e, na hora marcada, o app sorteia sozinho até 4 times e o primeiro confronto. Lista de espera com substituição automática, fila de \"quem ganha fica\", contagem de vitórias e painel admin para pagamentos e presença.",
       },
     },
   },

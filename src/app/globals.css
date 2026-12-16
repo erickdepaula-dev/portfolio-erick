@@ -142,3 +142,22 @@ body {
     cursor: pointer;
   }
 }
+
+@keyframes work-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.work-fade {
+  animation: work-fade 0.35s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-fade {
+    animation: none;
+  }
+}

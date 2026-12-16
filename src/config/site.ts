@@ -53,7 +53,7 @@ export const techStack: { key: TechKey; label: string }[] = [
   { key: "supabase", label: "Supabase" },
 ];
 
-export type ProjectArt = "finance" | "shopping" | "board" | "soon";
+export type ProjectArt = "finance" | "shopping" | "board" | "church" | "pelada";
 
 export type Project = {
   id: string;
@@ -62,10 +62,9 @@ export type Project = {
   stack: string[];
   live?: string;
   repo?: string;
-  status: "production" | "live" | "daily" | "soon";
+  status: "production" | "live" | "daily" | "weekly" | "custom";
 };
 
-/** Para adicionar o projeto do cliente: troque o último item (status "soon"). */
 export const projects: Project[] = [
   {
     id: "finance",
@@ -74,6 +73,22 @@ export const projects: Project[] = [
     status: "production",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Clerk", "IA (Gemini/OpenAI)"],
     live: "https://www.financeconnect.com.br/",
+  },
+  {
+    id: "church",
+    name: "Igreja Vidas Sul",
+    art: "church",
+    status: "custom",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Better Auth", "Vitest"],
+    repo: "https://github.com/erickdepaula-dev/igreja-vidas-sul",
+  },
+  {
+    id: "pelada",
+    name: "Pelada SUL",
+    art: "pelada",
+    status: "weekly",
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    repo: "https://github.com/erickdepaula-dev/pelada-sul",
   },
   {
     id: "despesas",
@@ -90,13 +105,6 @@ export const projects: Project[] = [
     status: "daily",
     stack: ["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Better Auth", "Vitest"],
     live: "https://trello.connectcode.site/",
-  },
-  {
-    id: "client",
-    name: "Client Project",
-    art: "soon",
-    status: "soon",
-    stack: [],
   },
 ];
 

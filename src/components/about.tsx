@@ -21,7 +21,7 @@ export function About() {
           ))}
         </Reveal>
 
-        <Reveal delay={120} className="space-y-4">
+        <Reveal delay={120} className="min-w-0 space-y-4">
           <figure className="relative overflow-hidden rounded-3xl border border-line bg-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -31,7 +31,7 @@ export function About() {
               height={900}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] h-auto w-full max-w-full object-cover"
             />
             <div
               aria-hidden
