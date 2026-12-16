@@ -93,14 +93,10 @@ body {
 @keyframes marquee {
   to { transform: translateX(calc(-50% - 8px)); }
 }
-@keyframes blink {
-  50% { opacity: 0; }
-}
 
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 28s linear infinite; }
 .animate-pulse-dot { animation: pulse-dot 1.8s ease-out infinite; }
-.animate-blink { animation: blink 1s steps(1) infinite; }
 
 .reveal {
   opacity: 0;

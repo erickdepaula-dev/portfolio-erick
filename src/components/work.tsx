@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { projects, type Project } from "@/config/site";
 import { useApp } from "./app-provider";
 import { Reveal, SectionHeading } from "./fx";
@@ -54,7 +54,7 @@ function Stack({ p }: { p: Project }) {
 }
 
 /** A real screenshot when there is one; otherwise the project's highlights, never a fake UI. */
-function Visual({ p, copy, className }: { p: Project; copy: Copy; className: string }) {
+function Visual({ p, copy, className, eager }: { p: Project; copy: Copy; className: string; eager?: boolean }) {
   if (p.shot) {
     return (
       <div className={`overflow-hidden border-b border-line bg-elev ${className}`}>
@@ -64,7 +64,7 @@ function Visual({ p, copy, className }: { p: Project; copy: Copy; className: str
           alt={p.name}
           width={1200}
           height={750}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
           decoding="async"
           className="h-full w-full object-cover object-top"
         />
@@ -88,12 +88,18 @@ function Visual({ p, copy, className }: { p: Project; copy: Copy; className: str
 }
 
 /** Desktop: sticky preview of the active project. */
-function Preview({ p }: { p: Project }) {
+function Preview({ p, eager }: { p: Project; eager: boolean }) {
   const { t } = useApp();
   const copy = useCopy(p);
   return (
-    <div key={p.id} className="swap-in overflow-hidden rounded-3xl border border-line bg-card">
-      <Visual p={p} copy={copy} className="aspect-[16/10]" />
+    <div
+      key={p.id}
+      id="project-preview"
+      role="region"
+      aria-label={p.name}
+      className="swap-in overflow-hidden rounded-3xl border border-line bg-card"
+    >
+      <Visual p={p} copy={copy} eager={eager} className="aspect-[16/10]" />
       <div className="space-y-4 p-6">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-widest text-dim">{t.work.status[p.status]}</p>
@@ -108,34 +114,72 @@ function Preview({ p }: { p: Project }) {
   );
 }
 
-const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
+const DESKTOP = "(min-width: 1024px)";
+
+/** true on desktop widths; false on the server and on first paint. */
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(DESKTOP);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(DESKTOP).matches,
+    () => false,
+  );
+}
+
+/** Hover must rest briefly before it swaps the preview, so crossing rows on the way to its buttons doesn't. */
+const HOVER_INTENT_MS = 140;
 
 function Row({
   p,
   i,
   open,
+  desktop,
   onSelect,
+  onHover,
+  onHoverEnd,
 }: {
   p: Project;
   i: number;
   open: boolean;
-  onSelect: (desktopHover: boolean) => void;
+  desktop: boolean;
+  onSelect: () => void;
+  onHover: () => void;
+  onHoverEnd: () => void;
 }) {
   const { t } = useApp();
   const copy = useCopy(p);
+  const ref = useRef<HTMLLIElement>(null);
+
+  // Mobile: opening a row collapses the one above it; keep the tapped row in view.
+  useEffect(() => {
+    if (!open || desktop) return;
+    const el = ref.current;
+    if (!el) return;
+    const raf = requestAnimationFrame(() => {
+      if (el.getBoundingClientRect().top < 72) el.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [open, desktop]);
+
+  const a11y = desktop
+    ? { "aria-current": open || undefined, "aria-controls": open ? "project-preview" : undefined }
+    : { "aria-expanded": open, "aria-controls": open ? `project-${p.id}` : undefined };
+
   return (
-    <li className="border-b border-line">
+    <li ref={ref} className="border-b border-line">
       <button
         type="button"
-        aria-expanded={open}
-        aria-controls={`project-${p.id}`}
-        onClick={() => onSelect(false)}
-        onMouseEnter={() => onSelect(true)}
-        onFocus={() => onSelect(true)}
+        {...a11y}
+        onClick={onSelect}
+        onMouseEnter={onHover}
+        onMouseLeave={onHoverEnd}
         className="group flex w-full items-center gap-4 py-5 text-left sm:gap-6"
       >
         <span className={`font-mono text-xs tabular-nums transition-colors ${open ? "text-lime" : "text-dim"}`}>
-          0{i + 1}
+          {String(i + 1).padStart(2, "0")}
         </span>
         <span className="min-w-0 flex-1">
           <span
@@ -178,32 +222,52 @@ function Row({
 
 export function Work() {
   const { t } = useApp();
+  const desktop = useIsDesktop();
   const [active, setActive] = useState<number | null>(0);
+  const hoverTimer = useRef<number>(undefined);
 
-  const select = (i: number, desktopHover: boolean) => {
-    if (desktopHover) {
-      if (isDesktop()) setActive(i);
-      return;
-    }
-    // Click: on desktop it just selects; on mobile it toggles the accordion.
-    setActive((a) => (a === i && !isDesktop() ? null : i));
+  const cancelHover = () => window.clearTimeout(hoverTimer.current);
+  useEffect(() => cancelHover, []);
+
+  // Desktop always shows one project; a fully collapsed mobile list falls back to the first.
+  const current = desktop ? (active ?? 0) : active;
+
+  const select = (i: number) => {
+    cancelHover();
+    // Desktop: click / Enter selects. Mobile: tap toggles the accordion.
+    setActive((a) => (!desktop && a === i ? null : i));
+  };
+
+  const hover = (i: number) => {
+    if (!desktop) return;
+    cancelHover();
+    hoverTimer.current = window.setTimeout(() => setActive(i), HOVER_INTENT_MS);
   };
 
   return (
-    <section id="work" className="relative mx-auto max-w-6xl -scroll-mt-16 px-4 py-24 sm:px-6 md:-scroll-mt-24 md:py-24">
+    <section id="work" className="relative mx-auto max-w-6xl -scroll-mt-16 px-4 py-24 sm:px-6 md:-scroll-mt-24 md:py-32">
       <SectionHeading title={t.work.title} accent={t.work.titleAccent} />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
         <Reveal className="min-w-0">
-          <ol className="border-t border-line">
+          <ol className="border-t border-line" onMouseLeave={cancelHover}>
             {projects.map((p, i) => (
-              <Row key={p.id} p={p} i={i} open={active === i} onSelect={(hover) => select(i, hover)} />
+              <Row
+                key={p.id}
+                p={p}
+                i={i}
+                open={current === i}
+                desktop={desktop}
+                onSelect={() => select(i)}
+                onHover={() => hover(i)}
+                onHoverEnd={cancelHover}
+              />
             ))}
           </ol>
         </Reveal>
 
         <div className="sticky top-28 hidden lg:block">
-          <Preview p={projects[active ?? 0]} />
+          <Preview p={projects[current ?? 0]} eager={desktop} />
         </div>
       </div>
     </section>

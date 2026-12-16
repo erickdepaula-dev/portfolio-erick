@@ -17,8 +17,6 @@ const en = {
     cta: "Get in touch",
     more: "Learn more",
     available: "Open to jobs & freelance projects",
-    hint: "Press",
-    hintAfter: "to explore",
   },
   about: {
     title: "Code with purpose,",
@@ -141,8 +139,6 @@ const pt: Dict = {
     cta: "Fale comigo",
     more: "Saiba mais",
     available: "Disponível para projetos freelance",
-    hint: "Pressione",
-    hintAfter: "para explorar",
   },
   about: {
     title: "Código com propósito,",

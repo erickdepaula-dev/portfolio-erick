@@ -11,8 +11,8 @@ export const siteConfig = {
   role: "Software Developer",
   url: "https://www.erickdepaula.com.br",
 
-  /** Caminho do avatar (memoji/3D, PNG com fundo transparente) dentro de /public.
-   *  Deixe `null` para usar o placeholder animado. Ex.: "/avatar.png" */
+  /** Foto quadrada (recortada em círculo no hero) dentro de /public.
+   *  Deixe `null` para usar o monograma "EP". */
   avatar: "/erick-avatar.jpg" as string | null,
 
   /** Currículo em PDF dentro de /public. Deixe `null` até enviar o arquivo.
