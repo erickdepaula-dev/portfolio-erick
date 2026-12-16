@@ -19,14 +19,18 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const show = () => el.classList.add("is-visible");
+    if (typeof IntersectionObserver === "undefined") return show();
+    // Any pixel inside the viewport counts (a % threshold can never be met by blocks taller
+    // than the screen on small phones). Content already above the viewport shows at once.
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          show();
           io.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

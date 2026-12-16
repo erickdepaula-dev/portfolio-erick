@@ -45,11 +45,12 @@ body {
   color: #0a0a0b;
 }
 
-/* Subtle film grain, like the reference */
+/* Subtle film grain. Viewport-sized on purpose: a fixed layer several times the screen
+   exceeds WebKit's layer limits on iPhones and makes parts of the page vanish while scrolling. */
 .grain::before {
   content: "";
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   opacity: 0.06;
@@ -224,5 +225,44 @@ body {
   .lx-composer,
   .lx-peel {
     animation: none;
+  }
+}
+
+/* Touch devices (iPhone / Android): fewer composited layers and no filter animations.
+   WebKit on iOS drops tiles when too many animated or blurred layers stack up. */
+@media (pointer: coarse) {
+  .grain::before {
+    display: none;
+  }
+  .animate-float,
+  .animate-spin-slow {
+    animation: none;
+  }
+  @keyframes swap-in-touch {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .swap-in {
+    animation-name: swap-in-touch;
+  }
+  @keyframes lx-rise-touch {
+    from {
+      opacity: 0;
+      translate: 0 48px;
+    }
+  }
+  @keyframes lx-composer-touch {
+    from {
+      opacity: 0;
+      translate: 0 32px;
+    }
+  }
+  .lx-rise {
+    animation-name: lx-rise-touch;
+  }
+  .lx-composer {
+    animation-name: lx-composer-touch;
   }
 }

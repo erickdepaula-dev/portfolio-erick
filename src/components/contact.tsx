@@ -103,7 +103,7 @@ export function Contact() {
             noValidate
             className="relative overflow-hidden rounded-[28px] border border-line bg-card p-6 sm:p-8"
           >
-            <div aria-hidden className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-lime/10 blur-3xl" />
+            <div aria-hidden className="absolute -right-32 -top-32 h-80 w-80 bg-[radial-gradient(closest-side,rgba(198,255,61,0.1),transparent)]" />
             <div className="relative space-y-5">
               <label className="block">
                 <span className="mb-2 block text-sm font-medium">{c.labels.name}</span>
