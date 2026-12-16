@@ -13,7 +13,7 @@ const en = {
     hello: "Hi, I'm",
     role: "Software Developer",
     tagline:
-      "I build real products from the first doc to the last deploy — typed, secure and made to last.",
+      "I build real products from the first doc to the last deploy. Typed, secure and made to last.",
     cta: "Get in touch",
     more: "Learn more",
     available: "Open to jobs & freelance projects",
@@ -21,18 +21,16 @@ const en = {
     hintAfter: "to explore",
   },
   about: {
-    kicker: "About me",
     title: "Code with purpose,",
     titleAccent: "documentation first.",
     bio: [
-      "I'm Erick — married, Christian, and passionate about turning real-world problems into software that people actually use.",
+      "I'm Erick: married, Christian, and passionate about turning real-world problems into software that people actually use.",
       "Today I work as a PHP developer at an ERP company, I hold a degree in Data Science and I'm starting a postgraduate program in Software Engineering.",
-      "Outside office hours I build my own products with TypeScript, Next.js and Supabase — always with documentation before code, clean architecture, and data security (multi-tenancy and RLS) from the very first commit. Lately I've been exploring how to bring AI into real product flows.",
+      "Outside office hours I build my own products with TypeScript, Next.js and Supabase, always with documentation before code, clean architecture, and data security (multi-tenancy and RLS) from the very first commit. Lately I've been exploring how to bring AI into real product flows.",
     ],
     stats: [
       { value: 5, suffix: "", label: "products built" },
       { value: 9, suffix: "+", label: "technologies in daily use" },
-      { value: 100, suffix: "%", label: "documentation-first" },
     ],
     facts: [
       { k: "Now", v: "PHP Developer · ERP" },
@@ -53,7 +51,6 @@ const en = {
     ],
   },
   work: {
-    kicker: "Selected work",
     title: "Products I built",
     titleAccent: "and real people use.",
     live: "Live site",
@@ -68,7 +65,7 @@ const en = {
     projects: {
       finance: {
         tagline: "Real financial control, battle-tested daily.",
-        desc: "Born from my own need to organize money, it evolved into a full finance tool with AI-powered insights — clarity on where every cent goes.",
+        desc: "Born from my own need to organize money, it evolved into a full finance tool with AI-powered insights. Clarity on where every cent goes.",
       },
       despesas: {
         tagline: "Go to the market with your list ready and budget in check.",
@@ -77,10 +74,12 @@ const en = {
       board: {
         tagline: "From a Trello clone to my command center.",
         desc: "Started as a Kanban study and became the tool that organizes my projects and routines every day. Built it, used it, kept improving it.",
+        highlights: ["Boards, lists and drag-and-drop cards", "Authentication with Better Auth", "Tested with Vitest"],
       },
       church: {
         tagline: "From first visit to cell group member.",
         desc: "Management system for a church: deacons register visitors, the app finds the nearest cell group by address and notifies the leader on WhatsApp, leaders track attendance and the pastor gets a dashboard with members, absences and finances. Combinable roles, audit log and LGPD consent.",
+        highlights: ["Nearest cell group within 3 km of the address", "WhatsApp welcome and leader alerts", "Roles, audit log and LGPD consent"],
       },
       pelada: {
         tagline: "Sign-ups and team draw for the weekly church football.",
@@ -89,10 +88,9 @@ const en = {
     },
   },
   contact: {
-    kicker: "Contact",
     title: "Let's build",
     titleAccent: "something great.",
-    sub: "Got an opportunity, a project or just want to talk tech? Send a message — it goes straight to my WhatsApp.",
+    sub: "Got an opportunity, a project or just want to talk tech? Send a message and it goes straight to my WhatsApp.",
     name: "Your name",
     phone: "Phone",
     message: "What would you like to talk about?",
@@ -118,7 +116,7 @@ const en = {
     whatsapp: "Message on WhatsApp",
   },
   terminal: {
-    welcome: "Welcome to erick.sh — type `help` to see commands.",
+    welcome: "Welcome to erick.sh. Type `help` to see commands.",
     help: "Available commands",
     notFound: "command not found",
   },
@@ -139,7 +137,7 @@ const pt: Dict = {
     hello: "Olá, eu sou",
     role: "Software Developer",
     tagline:
-      "Construo produtos reais do primeiro documento ao último deploy — tipados, seguros e feitos para durar.",
+      "Construo produtos reais do primeiro documento ao último deploy. Tipados, seguros e feitos para durar.",
     cta: "Fale comigo",
     more: "Saiba mais",
     available: "Disponível para projetos freelance",
@@ -147,18 +145,16 @@ const pt: Dict = {
     hintAfter: "para explorar",
   },
   about: {
-    kicker: "Sobre mim",
     title: "Código com propósito,",
     titleAccent: "documentação primeiro.",
     bio: [
-      "Sou o Erick — casado, cristão e apaixonado por transformar problemas reais em software que as pessoas de fato usam.",
+      "Sou o Erick: casado, cristão e apaixonado por transformar problemas reais em software que as pessoas de fato usam.",
       "Hoje atuo como desenvolvedor PHP em uma empresa de ERP, sou graduado em Ciência de Dados e estou iniciando uma pós-graduação em Engenharia de Software.",
-      "Fora do expediente, construo produtos próprios com TypeScript, Next.js e Supabase — sempre com documentação antes do código, arquitetura limpa e segurança de dados (multi-tenancy e RLS) desde o primeiro commit. Ultimamente venho explorando como levar IA para fluxos reais de produto.",
+      "Fora do expediente, construo produtos próprios com TypeScript, Next.js e Supabase, sempre com documentação antes do código, arquitetura limpa e segurança de dados (multi-tenancy e RLS) desde o primeiro commit. Ultimamente venho explorando como levar IA para fluxos reais de produto.",
     ],
     stats: [
       { value: 5, suffix: "", label: "produtos construídos" },
       { value: 9, suffix: "+", label: "tecnologias no dia a dia" },
-      { value: 100, suffix: "%", label: "documentation-first" },
     ],
     facts: [
       { k: "Agora", v: "Dev PHP · ERP" },
@@ -191,7 +187,6 @@ const pt: Dict = {
     ],
   },
   work: {
-    kicker: "Projetos",
     title: "Produtos que construí",
     titleAccent: "e que estão em uso.",
     live: "Ver online",
@@ -206,7 +201,7 @@ const pt: Dict = {
     projects: {
       finance: {
         tagline: "Controle financeiro de verdade, testado no dia a dia.",
-        desc: "Nasceu da minha própria necessidade de organizar o dinheiro e evoluiu para uma solução completa com insights por IA — clareza sobre para onde cada centavo vai.",
+        desc: "Nasceu da minha própria necessidade de organizar o dinheiro e evoluiu para uma solução completa com insights por IA. Clareza sobre para onde cada centavo vai.",
       },
       despesas: {
         tagline: "Vá ao mercado com a lista pronta e o orçamento sob controle.",
@@ -215,10 +210,12 @@ const pt: Dict = {
       board: {
         tagline: "Do clone do Trello ao meu centro de comando.",
         desc: "Começou como um estudo de Kanban e virou a ferramenta que organiza meus projetos e rotinas todos os dias. Construí, usei e fui melhorando.",
+        highlights: ["Quadros, listas e cards com arrastar e soltar", "Autenticação com Better Auth", "Testado com Vitest"],
       },
       church: {
         tagline: "Do primeiro visitante ao membro de célula.",
         desc: "Sistema de gestão para igreja: diáconos cadastram visitantes, o app encontra a célula mais próxima pelo endereço e avisa o líder no WhatsApp, líderes marcam presença e o pastor tem um painel com membros, faltas e financeiro. Papéis combináveis, auditoria e consentimento LGPD.",
+        highlights: ["Célula mais próxima em até 3 km do endereço", "Boas-vindas e aviso ao líder pelo WhatsApp", "Papéis, auditoria e consentimento LGPD"],
       },
       pelada: {
         tagline: "Inscrição e sorteio dos times da pelada semanal da igreja.",
@@ -227,10 +224,9 @@ const pt: Dict = {
     },
   },
   contact: {
-    kicker: "Contato",
     title: "Vamos construir",
     titleAccent: "algo incrível.",
-    sub: "Tem uma oportunidade, um projeto ou só quer conversar sobre tecnologia? Mande uma mensagem — ela chega direto no meu WhatsApp.",
+    sub: "Tem uma oportunidade, um projeto ou só quer conversar sobre tecnologia? Mande uma mensagem e ela chega direto no meu WhatsApp.",
     name: "Seu nome",
     phone: "Telefone",
     message: "Sobre o que você quer conversar?",
@@ -259,7 +255,7 @@ const pt: Dict = {
     whatsapp: "Conversar no WhatsApp",
   },
   terminal: {
-    welcome: "Bem-vindo ao erick.sh — digite `help` para ver os comandos.",
+    welcome: "Bem-vindo ao erick.sh. Digite `help` para ver os comandos.",
     help: "Comandos disponíveis",
     notFound: "comando não encontrado",
   },

@@ -104,8 +104,8 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -114,7 +114,7 @@ body {
 
 .hero-rise > * {
   opacity: 0;
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation: rise 0.7s var(--ease-out) forwards;
 }
 .hero-rise > *:nth-child(1) { animation-delay: 0.05s; }
 .hero-rise > *:nth-child(2) { animation-delay: 0.15s; }
@@ -143,21 +143,39 @@ body {
   }
 }
 
-@keyframes work-fade {
+/* Motion tokens (Emil Kowalski's curves): strong ease-out for UI, ease-in-out for on-screen moves */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Press feedback: buttons should feel like they heard the click */
+.press {
+  transition-property: transform, color, background-color, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Content swap (project preview / accordion): short, blurred crossfade masks the change */
+@keyframes swap-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    filter: blur(4px);
+    transform: translateY(6px);
   }
-  to {
-    opacity: 1;
+}
+.swap-in {
+  animation: swap-in 220ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
     transform: none;
   }
-}
-.work-fade {
-  animation: work-fade 0.35s ease both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .work-fade {
+  .swap-in {
     animation: none;
   }
 }

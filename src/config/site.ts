@@ -13,7 +13,7 @@ export const siteConfig = {
 
   /** Caminho do avatar (memoji/3D, PNG com fundo transparente) dentro de /public.
    *  Deixe `null` para usar o placeholder animado. Ex.: "/avatar.png" */
-  avatar: null as string | null,
+  avatar: "/erick-avatar.jpg" as string | null,
 
   /** Currículo em PDF dentro de /public. Deixe `null` até enviar o arquivo.
    *  Ex.: "/curriculo-erick-de-paula.pdf" */
@@ -53,12 +53,11 @@ export const techStack: { key: TechKey; label: string }[] = [
   { key: "supabase", label: "Supabase" },
 ];
 
-export type ProjectArt = "finance" | "shopping" | "board" | "church" | "pelada";
-
 export type Project = {
   id: string;
   name: string;
-  art: ProjectArt;
+  /** Real screenshot in /public/projects. Without one, the preview lists highlights. */
+  shot?: string;
   stack: string[];
   live?: string;
   repo?: string;
@@ -69,7 +68,7 @@ export const projects: Project[] = [
   {
     id: "finance",
     name: "Finance Connect",
-    art: "finance",
+    shot: "/projects/finance.jpg",
     status: "production",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Clerk", "IA (Gemini/OpenAI)"],
     live: "https://www.financeconnect.com.br/",
@@ -77,7 +76,6 @@ export const projects: Project[] = [
   {
     id: "church",
     name: "Igreja Vidas Sul",
-    art: "church",
     status: "custom",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Better Auth", "Vitest"],
     repo: "https://github.com/erickdepaula-dev/igreja-vidas-sul",
@@ -85,7 +83,7 @@ export const projects: Project[] = [
   {
     id: "pelada",
     name: "Pelada SUL",
-    art: "pelada",
+    shot: "/projects/pelada.jpg",
     status: "weekly",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     repo: "https://github.com/erickdepaula-dev/pelada-sul",
@@ -93,7 +91,7 @@ export const projects: Project[] = [
   {
     id: "despesas",
     name: "Connect Despesas",
-    art: "shopping",
+    shot: "/projects/despesas.jpg",
     status: "live",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "IA"],
     live: "https://despesas.connectcode.site/",
@@ -101,7 +99,6 @@ export const projects: Project[] = [
   {
     id: "board",
     name: "Connect Board",
-    art: "board",
     status: "daily",
     stack: ["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Better Auth", "Vitest"],
     live: "https://trello.connectcode.site/",

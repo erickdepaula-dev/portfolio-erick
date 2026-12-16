@@ -99,23 +99,18 @@ export function Toast() {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full border border-line-strong bg-elev/90 px-5 py-2.5 text-sm backdrop-blur transition-all duration-300 ${
+      className={`fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full border border-line-strong bg-elev/90 px-5 py-2.5 text-sm backdrop-blur transition-[transform,opacity] duration-300 ease-[var(--ease-out)] ${
         toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      <span className="mr-2 inline-block h-2 w-2 rounded-full bg-lime" />
       {toast}
     </div>
   );
 }
 
-export function SectionHeading({ kicker, title, accent }: { kicker: string; title: string; accent: string }) {
+export function SectionHeading({ title, accent }: { title: string; accent: string }) {
   return (
     <Reveal className="mb-12 md:mb-16">
-      <p className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-lime">
-        <span className="h-px w-8 bg-lime" />
-        {kicker}
-      </p>
       <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl md:text-6xl">
         {title}
         <br />

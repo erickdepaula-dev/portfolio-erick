@@ -1,6 +1,6 @@
 "use client";
 
-import { siteConfig, techStack } from "@/config/site";
+import { techStack } from "@/config/site";
 import { useApp } from "./app-provider";
 import { CountUp, Reveal, SectionHeading } from "./fx";
 
@@ -10,7 +10,7 @@ export function About() {
 
   return (
     <section id="about" className="relative mx-auto max-w-6xl -scroll-mt-16 px-4 py-24 sm:px-6 md:-scroll-mt-24 md:py-32">
-      <SectionHeading kicker={a.kicker} title={a.title} accent={a.titleAccent} />
+      <SectionHeading title={a.title} accent={a.titleAccent} />
 
       <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
         <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
@@ -21,23 +21,7 @@ export function About() {
           ))}
         </Reveal>
 
-        <Reveal delay={120} className="min-w-0 space-y-4">
-          <figure className="relative overflow-hidden rounded-3xl border border-line bg-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/erick-de-paula.jpg"
-              alt={siteConfig.name}
-              width={720}
-              height={900}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/5] h-auto w-full max-w-full object-cover"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/70 to-transparent"
-            />
-          </figure>
+        <Reveal delay={120} className="min-w-0">
           <dl className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">
             {a.facts.map((f) => (
               <div key={f.k} className="flex items-baseline justify-between gap-4 px-6 py-4">
@@ -50,10 +34,10 @@ export function About() {
       </div>
 
       {/* Stats */}
-      <div className="mt-16 grid gap-4 sm:grid-cols-3">
+      <div className="mt-16 flex flex-wrap gap-x-16 gap-y-8 border-t border-line pt-10">
         {a.stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 100} className="rounded-3xl border border-line bg-card p-7">
-            <p className="font-display text-5xl font-extrabold tracking-tight text-lime md:text-6xl">
+          <Reveal key={s.label} delay={i * 100}>
+            <p className="font-display text-5xl font-extrabold tabular-nums tracking-tight text-lime md:text-6xl">
               <CountUp value={s.value} suffix={s.suffix} />
             </p>
             <p className="mt-2 text-sm text-muted">{s.label}</p>

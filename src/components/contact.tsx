@@ -62,10 +62,10 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative mx-auto max-w-6xl -scroll-mt-16 px-4 py-24 sm:px-6 md:-scroll-mt-24 md:py-32">
-      <SectionHeading kicker={c.kicker} title={c.title} accent={c.titleAccent} />
+      <SectionHeading title={c.title} accent={c.titleAccent} />
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <Reveal>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+        <Reveal className="min-w-0">
           <p className="max-w-md text-lg leading-relaxed text-muted">{c.sub}</p>
           <p className="mb-4 mt-10 font-mono text-xs uppercase tracking-widest text-dim">{c.or}</p>
           <ul className="space-y-2">
@@ -75,7 +75,7 @@ export function Contact() {
                   href={href}
                   target={href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className="flex flex-1 items-center gap-4 rounded-2xl border border-line bg-card px-4 py-3.5 transition hover:border-lime/40"
+                  className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-line bg-card px-4 py-3.5 transition hover:border-lime/40"
                 >
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.04] text-muted transition group-hover:bg-lime group-hover:text-bg">
                     <Icon width={18} height={18} />
@@ -97,7 +97,7 @@ export function Contact() {
           </ul>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={120} className="min-w-0">
           <form
             onSubmit={submit}
             noValidate
@@ -141,7 +141,7 @@ export function Contact() {
               </label>
               <button
                 type="submit"
-                className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-lime px-6 py-4 font-semibold text-bg transition hover:shadow-[0_0_40px_rgba(198,255,61,.4)]"
+                className="press group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-lime px-6 py-4 font-semibold text-bg transition hover:bg-[#d4ff6b]"
               >
                 <WhatsApp width={20} height={20} />
                 {c.send}

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { siteConfig, techStack } from "@/config/site";
 import { scrollToId, useApp } from "./app-provider";
-import { ArrowDown, ArrowUpRight, Terminal } from "./icons";
+import { ArrowDown, ArrowUpRight } from "./icons";
 
 /** Positions (in % of the stage) + parallax depth for each floating tech icon. */
 const orbit = [
@@ -21,12 +21,17 @@ const orbit = [
 function Avatar() {
   if (siteConfig.avatar) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={siteConfig.avatar}
-        alt={siteConfig.name}
-        className="relative z-10 h-full w-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
-      />
+      <div className="relative z-10 grid h-full w-full place-items-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={siteConfig.avatar}
+          alt={siteConfig.name}
+          width={640}
+          height={640}
+          fetchPriority="high"
+          className="aspect-square w-[78%] rounded-full object-cover shadow-[0_40px_80px_rgba(0,0,0,.55)] ring-1 ring-white/10"
+        />
+      </div>
     );
   }
   // Placeholder until the real memoji arrives
@@ -54,7 +59,7 @@ function Avatar() {
 }
 
 export function Hero() {
-  const { t, setPaletteOpen, setTerminalOpen } = useApp();
+  const { t } = useApp();
   const stageRef = useRef<HTMLDivElement>(null);
 
   // Mouse parallax on the floating icons
@@ -121,28 +126,17 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <button
               onClick={() => scrollToId("contact")}
-              className="group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-bg transition hover:shadow-[0_0_40px_rgba(198,255,61,.45)]"
+              className="press group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-bg hover:bg-[#d4ff6b]"
             >
               {t.hero.cta}
               <ArrowUpRight width={18} height={18} className="transition group-hover:rotate-45" />
             </button>
             <button
               onClick={() => scrollToId("about")}
-              className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm font-medium transition hover:border-fg"
+              className="press inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm font-medium hover:border-fg"
             >
               {t.hero.more}
               <ArrowDown width={16} height={16} />
-            </button>
-          </div>
-
-          <div className="mt-10 hidden flex-wrap items-center gap-x-4 gap-y-2 text-xs text-dim sm:flex">
-            <button onClick={() => setPaletteOpen(true)} className="flex items-center gap-2 transition hover:text-fg">
-              {t.hero.hint} <span className="kbd">Ctrl</span>
-              <span className="kbd">K</span> {t.hero.hintAfter}
-            </button>
-            <span className="h-3 w-px bg-line-strong" />
-            <button onClick={() => setTerminalOpen(true)} className="flex items-center gap-2 font-mono transition hover:text-lime">
-              <Terminal width={14} height={14} /> ~/erick $ whoami<span className="animate-blink">_</span>
             </button>
           </div>
         </div>
@@ -151,7 +145,7 @@ export function Hero() {
         <div ref={stageRef} className="relative mx-auto aspect-square w-full max-w-[460px]" aria-hidden>
           <div className="animate-spin-slow absolute inset-[6%] rounded-full border border-dashed border-lime/25" />
           <div className="absolute inset-[18%] rounded-full border border-line" />
-          <div className="animate-float absolute inset-[12%]">
+          <div className="absolute inset-[12%]">
             <Avatar />
           </div>
 
@@ -179,21 +173,8 @@ export function Hero() {
               </div>
             );
           })}
-
-          <div className="absolute -bottom-2 right-[6%] z-30 hidden sm:block rotate-[-4deg] rounded-2xl rounded-br-sm border border-line-strong bg-elev/90 px-4 py-2 font-mono text-xs backdrop-blur">
-            <span className="text-lime">const</span> hello = <span className="text-muted">&quot;world&quot;</span> 👋
-          </div>
         </div>
       </div>
-
-      <button
-        onClick={() => scrollToId("about")}
-        aria-label={t.hero.more}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-dim transition hover:text-fg md:flex"
-      >
-        scroll
-        <span className="h-10 w-px bg-gradient-to-b from-dim to-transparent" />
-      </button>
     </section>
   );
 }

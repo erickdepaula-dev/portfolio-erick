@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, JetBrains_Mono } from "next/font/google";
 import { AppProvider } from "@/components/app-provider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -10,7 +10,7 @@ const display = Bricolage_Grotesque({
   weight: ["500", "700", "800"],
 });
 
-const body = Inter({
+const body = Geist({
   variable: "--ff-body",
   subsets: ["latin"],
 });
@@ -22,7 +22,7 @@ const mono = JetBrains_Mono({
 
 const title = `${siteConfig.name} | Desenvolvedor de Software Full Stack`;
 const description =
-  "Portfólio de Erick de Paula, desenvolvedor de software full stack em João Pessoa/PB. Aplicações web com React, Next.js, TypeScript, Node.js, PostgreSQL e Supabase — do levantamento de requisitos ao deploy. Disponível para projetos freelance.";
+  "Portfólio de Erick de Paula, desenvolvedor de software full stack em João Pessoa/PB. Aplicações web com React, Next.js, TypeScript, Node.js, PostgreSQL e Supabase, do levantamento de requisitos ao deploy. Disponível para projetos freelance.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,14 +54,14 @@ export const metadata: Metadata = {
     url: "/",
     siteName: siteConfig.name,
     title,
-    description: "Desenvolvedor de software full stack. Aplicações web reais com React, Next.js e TypeScript — do documento ao deploy.",
+    description: "Desenvolvedor de software full stack. Aplicações web reais com React, Next.js e TypeScript, do documento ao deploy.",
     firstName: "Erick",
     lastName: "de Paula",
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: "Desenvolvedor de software full stack. Aplicações web reais com React, Next.js e TypeScript — do documento ao deploy.",
+    description: "Desenvolvedor de software full stack. Aplicações web reais com React, Next.js e TypeScript, do documento ao deploy.",
   },
 };
 
