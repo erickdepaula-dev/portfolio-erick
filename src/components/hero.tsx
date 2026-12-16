@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { siteConfig, techStack } from "@/config/site";
 import { scrollToId, useApp } from "./app-provider";
 import { ArrowDown, ArrowUpRight } from "./icons";
@@ -58,8 +58,18 @@ function Avatar() {
   );
 }
 
+/** One title word; words enter in sequence like the Linear hero (see .lx-enter in globals.css). */
+function Word({ i, children }: { i: number; children: React.ReactNode }) {
+  return (
+    <span className="lx-enter lx-word" style={{ "--d": `${200 + i * 30}ms` } as React.CSSProperties}>
+      {children}
+    </span>
+  );
+}
+
 export function Hero() {
   const { t } = useApp();
+  const helloWords = t.hero.hello.split(" ");
   const stageRef = useRef<HTMLDivElement>(null);
 
   // Mouse parallax on the floating icons
@@ -100,30 +110,44 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-6">
-        <div className="hero-rise">
-          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 text-xs text-muted">
+        <div>
+          <p className="lx-peel mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 text-xs text-muted">
             <span className="animate-pulse-dot h-2 w-2 rounded-full bg-lime" />
             {t.hero.available}
           </p>
 
           <h1 className="font-display font-extrabold leading-[0.88] tracking-[-0.04em]">
-            <span className="block text-lg font-medium tracking-normal text-muted sm:text-xl">{t.hero.hello}</span>
-            <span className="mt-3 block text-[clamp(56px,10.5vw,128px)]">Erick</span>
+            <span className="block text-lg font-medium tracking-normal text-muted sm:text-xl">
+              {helloWords.map((w, i) => (
+                <Fragment key={w + i}>
+                  {i > 0 && " "}
+                  <Word i={i}>{w}</Word>
+                </Fragment>
+              ))}
+            </span>
+            <span className="mt-3 block text-[clamp(56px,10.5vw,128px)]">
+              <Word i={helloWords.length}>Erick</Word>
+            </span>
             <span className="block text-[clamp(56px,10.5vw,128px)]">
-              de Paula<span className="text-lime">.</span>
+              <Word i={helloWords.length + 1}>de</Word>{" "}
+              <Word i={helloWords.length + 2}>
+                Paula<span className="text-lime">.</span>
+              </Word>
             </span>
           </h1>
 
           <div className="mt-8 max-w-xl">
             <p className="font-display text-2xl font-bold sm:text-3xl">
-              <span className="text-outline">{"<"}</span>
-              {t.hero.role}
-              <span className="text-outline">{" />"}</span>
+              <Word i={helloWords.length + 3}>
+                <span className="text-outline">{"<"}</span>
+                {t.hero.role}
+                <span className="text-outline">{" />"}</span>
+              </Word>
             </p>
-            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{t.hero.tagline}</p>
+            <p className="lx-enter lx-actions mt-4 text-base leading-relaxed text-muted sm:text-lg">{t.hero.tagline}</p>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="lx-enter lx-actions mt-9 flex flex-wrap items-center gap-3">
             <button
               onClick={() => scrollToId("contact")}
               className="press group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-bg hover:bg-[#d4ff6b]"
@@ -143,12 +167,15 @@ export function Hero() {
 
         {/* Avatar stage */}
         <div ref={stageRef} className="relative mx-auto aspect-square w-full max-w-[460px]" aria-hidden>
-          <div className="animate-spin-slow absolute inset-[6%] rounded-full border border-dashed border-lime/25" />
-          <div className="absolute inset-[18%] rounded-full border border-line" />
-          <div className="absolute inset-[12%]">
+          <div className="lx-fade absolute inset-0">
+            <div className="animate-spin-slow absolute inset-[6%] rounded-full border border-dashed border-lime/25" />
+            <div className="absolute inset-[18%] rounded-full border border-line" />
+          </div>
+          <div className="lx-rise absolute inset-[12%]">
             <Avatar />
           </div>
 
+          <div className="lx-composer absolute inset-0">
           {techStack.map((tech, i) => {
             const o = orbit[i];
             return (
@@ -173,6 +200,7 @@ export function Hero() {
               </div>
             );
           })}
+          </div>
         </div>
       </div>
     </section>
