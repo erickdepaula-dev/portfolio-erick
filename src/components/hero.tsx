@@ -97,7 +97,7 @@ export function Hero() {
     <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden pt-[72px]">
       {/* Backdrop glow + grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute right-[-10%] top-[10%] h-[520px] w-[520px] rounded-full bg-lime/[0.07] blur-[120px]" />
+        <div className="absolute right-[-20%] top-0 h-[760px] w-[760px] bg-[radial-gradient(closest-side,rgba(198,255,61,0.07),transparent)]" />
         <div
           className="absolute inset-0 opacity-[0.35]"
           style={{
