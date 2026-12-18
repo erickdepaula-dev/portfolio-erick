@@ -143,7 +143,7 @@ const pt: Dict = {
       "Construo produtos reais do primeiro documento ao último deploy. Tipados, seguros e feitos para durar.",
     cta: "Fale comigo",
     more: "Saiba mais",
-    available: "Disponível para projetos freelance",
+    available: "Disponível para vagas e projetos freelance",
   },
   about: {
     title: "Código com propósito,",
