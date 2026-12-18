@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
-import { scrollToId, useApp } from "./app-provider";
+import { SectionLink, useApp } from "./app-provider";
 import { Command, Download } from "./icons";
 
 export const sections = ["home", "about", "work", "contact"] as const;
@@ -53,21 +53,22 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <button onClick={() => scrollToId("home")} className="flex items-center gap-2 text-fg" aria-label={siteConfig.name}>
+        <SectionLink id="home" className="flex items-center gap-2 text-fg" aria-label={siteConfig.name}>
           <Logo className="h-6 w-12 text-fg transition hover:text-lime" />
-        </button>
+        </SectionLink>
 
         <ul className="hidden items-center gap-1 rounded-full border border-line bg-white/[0.02] p-1 md:flex">
           {sections.map((id) => (
             <li key={id}>
-              <button
-                onClick={() => scrollToId(id)}
-                className={`rounded-full px-4 py-1.5 text-sm transition ${
+              <SectionLink
+                id={id}
+                aria-current={active === id ? "location" : undefined}
+                className={`block rounded-full px-4 py-1.5 text-sm transition ${
                   active === id ? "bg-fg text-bg" : "text-muted hover:text-fg"
                 }`}
               >
                 {t.nav[id]}
-              </button>
+              </SectionLink>
             </li>
           ))}
         </ul>
@@ -119,9 +120,9 @@ export function MobileDock() {
       <ul className="flex items-center gap-1 rounded-full border border-line-strong bg-elev/85 p-1.5 shadow-[0_20px_60px_rgba(0,0,0,.6)] backdrop-blur-xl">
         {sections.map((id) => (
           <li key={id}>
-            <button onClick={() => scrollToId(id)} className="rounded-full px-3.5 py-2 text-xs text-muted transition active:bg-fg active:text-bg">
+            <SectionLink id={id} className="block rounded-full px-3.5 py-2 text-xs text-muted transition active:bg-fg active:text-bg">
               {t.nav[id]}
-            </button>
+            </SectionLink>
           </li>
         ))}
         <li>

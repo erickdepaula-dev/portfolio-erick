@@ -106,3 +106,26 @@ export function useApp() {
 export function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+/**
+ * In-page link to a section. A real <a href="#id"> so it still works when JavaScript is
+ * blocked or fails to load (some Firefox setups); with JS it scrolls smoothly instead.
+ */
+export function SectionLink({
+  id,
+  onClick,
+  ...props
+}: { id: string } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
+  return (
+    <a
+      href={`#${id}`}
+      onClick={(e) => {
+        onClick?.(e);
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        scrollToId(id);
+      }}
+      {...props}
+    />
+  );
+}
