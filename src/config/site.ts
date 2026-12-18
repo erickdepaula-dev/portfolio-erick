@@ -61,7 +61,7 @@ export type Project = {
   stack: string[];
   live?: string;
   repo?: string;
-  status: "production" | "live" | "daily" | "weekly" | "custom";
+  status: "production" | "live" | "daily" | "weekly" | "custom" | "opensource";
 };
 
 export const projects: Project[] = [
@@ -87,6 +87,14 @@ export const projects: Project[] = [
     status: "weekly",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     repo: "https://github.com/erickdepaula-dev/pelada-sul",
+  },
+  {
+    id: "remote",
+    name: "Acesso Remoto",
+    shot: "/projects/acesso-remoto.jpg",
+    status: "opensource",
+    stack: ["Python", "aiohttp", "WebSocket", "JavaScript", "Tailscale", "Win32 API"],
+    repo: "https://github.com/erickdepaula-dev/acesso-remoto",
   },
   {
     id: "despesas",

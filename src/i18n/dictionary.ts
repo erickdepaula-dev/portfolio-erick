@@ -27,7 +27,7 @@ const en = {
       "Outside office hours I build my own products with TypeScript, Next.js and Supabase, always with documentation before code, clean architecture, and data security (multi-tenancy and RLS) from the very first commit. Lately I've been exploring how to bring AI into real product flows.",
     ],
     stats: [
-      { value: 5, suffix: "", label: "products built" },
+      { value: 6, suffix: "", label: "products built" },
       { value: 9, suffix: "+", label: "technologies in daily use" },
     ],
     facts: [
@@ -59,11 +59,16 @@ const en = {
       daily: "Daily use",
       weekly: "Used every week",
       custom: "Custom-built",
+      opensource: "Open source",
     },
     projects: {
       finance: {
         tagline: "Real financial control, battle-tested daily.",
         desc: "Born from my own need to organize money, it evolved into a full finance tool with AI-powered insights. Clarity on where every cent goes.",
+      },
+      remote: {
+        tagline: "A home-made AnyDesk: control my PC from the browser.",
+        desc: "A Python server on the Windows PC streams the screen over WebSocket and drives mouse and keyboard through the Win32 API. Any browser, including a phone, connects through Tailscale, with no ports opened on the router. Touch gestures, multiple monitors, text paste with accents and password login with scrypt and lockout.",
       },
       despesas: {
         tagline: "Go to the market with your list ready and budget in check.",
@@ -149,7 +154,7 @@ const pt: Dict = {
       "Fora do expediente, construo produtos próprios com TypeScript, Next.js e Supabase, sempre com documentação antes do código, arquitetura limpa e segurança de dados (multi-tenancy e RLS) desde o primeiro commit. Ultimamente venho explorando como levar IA para fluxos reais de produto.",
     ],
     stats: [
-      { value: 5, suffix: "", label: "produtos construídos" },
+      { value: 6, suffix: "", label: "produtos construídos" },
       { value: 9, suffix: "+", label: "tecnologias no dia a dia" },
     ],
     facts: [
@@ -193,11 +198,16 @@ const pt: Dict = {
       daily: "Uso diário",
       weekly: "Uso semanal",
       custom: "Sob medida",
+      opensource: "Código aberto",
     },
     projects: {
       finance: {
         tagline: "Controle financeiro de verdade, testado no dia a dia.",
         desc: "Nasceu da minha própria necessidade de organizar o dinheiro e evoluiu para uma solução completa com insights por IA. Clareza sobre para onde cada centavo vai.",
+      },
+      remote: {
+        tagline: "Um AnyDesk caseiro: controlo meu PC pelo navegador.",
+        desc: "Um servidor em Python no PC Windows transmite a tela por WebSocket e controla mouse e teclado pela API do Windows. Qualquer navegador, inclusive o do celular, acessa pelo Tailscale, sem abrir portas no roteador. Gestos de toque, vários monitores, envio de texto com acentos e login com senha (scrypt e bloqueio após tentativas erradas).",
       },
       despesas: {
         tagline: "Vá ao mercado com a lista pronta e o orçamento sob controle.",
