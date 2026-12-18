@@ -18,9 +18,12 @@ export function Reveal({
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    // Server HTML is fully visible, so the page still works if scripts are blocked or fail.
+    // Only blocks still below the fold are hidden here, to animate in when they arrive.
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    el.classList.add("reveal-armed");
     const show = () => el.classList.add("is-visible");
-    if (typeof IntersectionObserver === "undefined") return show();
     // Any pixel inside the viewport counts (a % threshold can never be met by blocks taller
     // than the screen on small phones). Content already above the viewport shows at once.
     const io = new IntersectionObserver(

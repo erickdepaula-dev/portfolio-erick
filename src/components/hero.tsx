@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef } from "react";
 import { siteConfig, techStack } from "@/config/site";
-import { scrollToId, useApp } from "./app-provider";
+import { SectionLink, useApp } from "./app-provider";
 import { ArrowDown, ArrowUpRight } from "./icons";
 
 /** Positions (in % of the stage) + parallax depth for each floating tech icon. */
@@ -148,20 +148,20 @@ export function Hero() {
           </div>
 
           <div className="lx-enter lx-actions mt-9 flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => scrollToId("contact")}
+            <SectionLink
+              id="contact"
               className="press group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-bg hover:bg-[#d4ff6b]"
             >
               {t.hero.cta}
               <ArrowUpRight width={18} height={18} className="transition group-hover:rotate-45" />
-            </button>
-            <button
-              onClick={() => scrollToId("about")}
+            </SectionLink>
+            <SectionLink
+              id="about"
               className="press inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm font-medium hover:border-fg"
             >
               {t.hero.more}
               <ArrowDown width={16} height={16} />
-            </button>
+            </SectionLink>
           </div>
         </div>
 

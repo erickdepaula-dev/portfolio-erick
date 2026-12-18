@@ -1,7 +1,7 @@
 "use client";
 
 import { siteConfig, whatsappLink } from "@/config/site";
-import { scrollToId, useApp } from "./app-provider";
+import { SectionLink, useApp } from "./app-provider";
 import { sections } from "./navbar";
 import { GitHub, LinkedIn, Mail, WhatsApp } from "./icons";
 
@@ -20,9 +20,9 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
             {sections.map((id) => (
               <li key={id}>
-                <button onClick={() => scrollToId(id)} className="transition hover:text-lime">
+                <SectionLink id={id} className="transition hover:text-lime">
                   {t.nav[id]}
-                </button>
+                </SectionLink>
               </li>
             ))}
           </ul>
