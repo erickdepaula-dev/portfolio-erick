@@ -24,7 +24,7 @@ const en = {
     bio: [
       "I'm Erick: married, Christian, and passionate about turning real-world problems into software that people actually use.",
       "Today I work as a PHP developer at an ERP company, I hold a degree in Data Science and I'm starting a postgraduate program in Software Engineering.",
-      "Outside office hours I build my own products with TypeScript, Next.js and Supabase, always with documentation before code, clean architecture, and data security (multi-tenancy and RLS) from the very first commit. Lately I've been exploring how to bring AI into real product flows.",
+      "Outside office hours I build my own products from scratch and take them to production: from a barbershop management system with AI on WhatsApp to remote PC access written in Python. I pick the technology to fit the problem. The method stays the same: documentation before code, clean architecture and data security from the very first commit.",
     ],
     stats: [
       { value: 7, suffix: "", label: "products built" },
@@ -155,7 +155,7 @@ const pt: Dict = {
     bio: [
       "Sou o Erick: casado, cristão e apaixonado por transformar problemas reais em software que as pessoas de fato usam.",
       "Hoje atuo como desenvolvedor PHP em uma empresa de ERP, sou graduado em Ciência de Dados e estou iniciando uma pós-graduação em Engenharia de Software.",
-      "Fora do expediente, construo produtos próprios com TypeScript, Next.js e Supabase, sempre com documentação antes do código, arquitetura limpa e segurança de dados (multi-tenancy e RLS) desde o primeiro commit. Ultimamente venho explorando como levar IA para fluxos reais de produto.",
+      "Fora do expediente, crio produtos próprios do zero e levo até a produção: de um sistema de gestão para barbearias com IA no WhatsApp a um acesso remoto ao PC feito em Python. Escolho a tecnologia de acordo com o problema. O método é sempre o mesmo: documentação antes do código, arquitetura limpa e segurança de dados desde o primeiro commit.",
     ],
     stats: [
       { value: 7, suffix: "", label: "produtos construídos" },
