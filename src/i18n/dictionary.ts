@@ -27,7 +27,7 @@ const en = {
       "Outside office hours I build my own products with TypeScript, Next.js and Supabase, always with documentation before code, clean architecture, and data security (multi-tenancy and RLS) from the very first commit. Lately I've been exploring how to bring AI into real product flows.",
     ],
     stats: [
-      { value: 6, suffix: "", label: "products built" },
+      { value: 7, suffix: "", label: "products built" },
       { value: 9, suffix: "+", label: "technologies in daily use" },
     ],
     facts: [
@@ -62,6 +62,10 @@ const en = {
       opensource: "Open source",
     },
     projects: {
+      barber: {
+        tagline: "The whole barbershop in one system.",
+        desc: "Multi-tenant SaaS already serving real barbershops. Clients book online without an app or login, and the shop runs its schedule, orders, stock, commissions and finances in one place, with automatic WhatsApp confirmations and reminders.",
+      },
       finance: {
         tagline: "Real financial control, battle-tested daily.",
         desc: "Born from my own need to organize money, it evolved into a full finance tool with AI-powered insights. Clarity on where every cent goes.",
@@ -154,7 +158,7 @@ const pt: Dict = {
       "Fora do expediente, construo produtos próprios com TypeScript, Next.js e Supabase, sempre com documentação antes do código, arquitetura limpa e segurança de dados (multi-tenancy e RLS) desde o primeiro commit. Ultimamente venho explorando como levar IA para fluxos reais de produto.",
     ],
     stats: [
-      { value: 6, suffix: "", label: "produtos construídos" },
+      { value: 7, suffix: "", label: "produtos construídos" },
       { value: 9, suffix: "+", label: "tecnologias no dia a dia" },
     ],
     facts: [
@@ -201,6 +205,10 @@ const pt: Dict = {
       opensource: "Código aberto",
     },
     projects: {
+      barber: {
+        tagline: "A barbearia inteira em um só sistema.",
+        desc: "SaaS multi-tenant que já atende barbearias reais. O cliente agenda online, sem aplicativo nem login, e a barbearia cuida de agenda, comandas, estoque, comissões e financeiro em um só lugar, com confirmações e lembretes automáticos no WhatsApp.",
+      },
       finance: {
         tagline: "Controle financeiro de verdade, testado no dia a dia.",
         desc: "Nasceu da minha própria necessidade de organizar o dinheiro e evoluiu para uma solução completa com insights por IA. Clareza sobre para onde cada centavo vai.",

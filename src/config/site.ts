@@ -66,6 +66,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "barber",
+    name: "ConnectBarber",
+    shot: "/projects/connectbarber.jpg",
+    status: "production",
+    stack: ["TanStack Start", "React", "TypeScript", "Supabase", "Tailwind CSS", "Cloudflare Workers", "Mercado Pago"],
+    live: "https://connectbarber.connectcode.site/",
+  },
+  {
     id: "finance",
     name: "Finance Connect",
     shot: "/projects/finance.jpg",
