@@ -70,7 +70,7 @@ export const projects: Project[] = [
     name: "ConnectBarber",
     shot: "/projects/connectbarber.jpg",
     status: "production",
-    stack: ["TanStack Start", "React", "TypeScript", "Supabase", "Tailwind CSS", "Cloudflare Workers", "Mercado Pago"],
+    stack: ["TanStack Start", "React", "TypeScript", "Supabase", "Tailwind CSS", "OpenAI API", "Mercado Pago", "Vercel"],
     live: "https://connectbarber.connectcode.site/",
   },
   {
