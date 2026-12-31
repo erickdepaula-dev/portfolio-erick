@@ -63,8 +63,8 @@ const en = {
     },
     projects: {
       barber: {
-        tagline: "The whole barbershop in one system.",
-        desc: "Multi-tenant SaaS already serving real barbershops. Clients book online without an app or login, and the shop runs its schedule, orders, stock, commissions and finances in one place, with automatic WhatsApp confirmations and reminders.",
+        tagline: "Barbershop management system with an AI attendant on WhatsApp.",
+        desc: "I built the system barbershops use to run their schedule, orders, stock, commissions and membership club. On WhatsApp, an AI attendant books, moves and cancels appointments by checking the schedule, and staff can take over the chat. Closing an order updates the stock, works out the commission and records the sale. The database blocks double bookings and isolates each barbershop's data. In production with real customers.",
       },
       finance: {
         tagline: "Real financial control, battle-tested daily.",
@@ -206,8 +206,8 @@ const pt: Dict = {
     },
     projects: {
       barber: {
-        tagline: "A barbearia inteira em um só sistema.",
-        desc: "SaaS multi-tenant que já atende barbearias reais. O cliente agenda online, sem aplicativo nem login, e a barbearia cuida de agenda, comandas, estoque, comissões e financeiro em um só lugar, com confirmações e lembretes automáticos no WhatsApp.",
+        tagline: "Sistema de gestão para barbearias, com atendente de IA no WhatsApp.",
+        desc: "Desenvolvi o sistema que barbearias usam para organizar agenda, comandas, estoque, comissões e clube de assinatura. No WhatsApp, um atendente de IA marca, troca e cancela horários consultando a agenda, e a equipe pode assumir a conversa. Ao fechar a comanda, o estoque baixa, a comissão é calculada e a venda entra no financeiro. O banco bloqueia horários duplicados e isola os dados de cada barbearia. Em produção, com clientes reais.",
       },
       finance: {
         tagline: "Controle financeiro de verdade, testado no dia a dia.",
